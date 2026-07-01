@@ -1,0 +1,130 @@
+/* Basic reset or your own if needed */
+/* ------------------------- */
+
+/* Navbar container */
+.navbar {
+  position: fixed;       /* or sticky if you prefer */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;          /* slightly taller navbar for a bigger logo */
+  background-color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;  /* space between logo and nav-list */
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+  z-index: 1000;
+}
+
+/* LOGO */
+.logo {
+  font-size: 1.8rem;       /* Larger text size */
+  font-weight: bold;
+  text-decoration: none;
+  /* Create a dynamic colorful gradient text effect: */
+  background: linear-gradient(45deg, #4035dd, #f5f4f3, #48dbfb, #0e24e9);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 6s ease-in-out infinite;
+}
+
+/* Animate the gradient for a dynamic effect */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Navigation Links */
+.nav-list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  /* Center the nav items horizontally within the remaining space */
+  justify-content: center;
+  align-items: center;
+}
+
+/* Individual nav items with highlight */
+.nav-item {
+  margin: 0 10px;
+  border: 2px solid transparent;  /* start border transparent */
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+/* The link inside nav-item */
+.nav-item a {
+  display: block;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 1rem;
+  padding: 8px 16px; /* some padding to create a highlight box */
+}
+
+/* Hover/Focus effect to highlight the item */
+.nav-item:hover,
+.nav-item:focus-within {
+  border: 2px solid #1d4ed8; /* a nice blue border highlight */
+  background-color: #172554; /* slightly darker background */
+  border-radius: 8px;
+}
+
+/* Optional: Active page style, if using NavLink with "active" class
+   or manually adding an .active class to the nav-item
+*/
+.nav-item.active {
+  border: 2px solid #1d4ed8;
+  background-color: #172554;
+}
+
+/* If your content is hidden behind the fixed navbar,
+   add top margin/padding to your main content area: */
+.main-content {
+  margin-top: 70px; /* same as .navbar height */
+  padding: 1rem;
+}
+
+/* Logo Section */
+.logo {
+  display: flex;
+  align-items: center; /* Align image and text vertically */
+  text-decoration: none;
+}
+
+.logo-image {
+  height: 50px; /* Adjust the height of the image */
+  margin-right: 10px; /* Add spacing between image and text */
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: white;
+  /* Optional gradient for text */
+  background: linear-gradient(45deg, #4035dd, #f5f4f3, #48dbfb, #0e24e9);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 6s ease-in-out infinite;
+}
+
+/* Icon styling */
+.nav-icon {
+  margin-right: 8px; /* Space between icon and text */
+  font-size: 1.2rem; /* Adjust icon size */
+  vertical-align: middle; /* Align icon with text */
+  color: inherit; /* Match icon color to the text */
+}
+
+

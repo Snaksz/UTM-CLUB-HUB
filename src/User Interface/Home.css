@@ -1,0 +1,742 @@
+html {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+  scroll-behavior: smooth; /* Optional: smooth scrolling */
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8faff;
+  color: #333;
+  line-height: 1.6;
+  overflow-y: auto; /* Allow vertical scroll */
+  height: 100%;
+  position: relative;
+}
+
+
+.mainsection-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; 
+}
+
+
+.mainsection {
+  width: 100%;
+  max-width: 1200px; 
+  margin: 0 auto; 
+  padding: 0 20px 50px; 
+  flex: 1 0 auto; /* Allow it to grow and shrink, basis auto */
+  position: relative; /* For potential absolute positioning inside */
+  z-index: 1;
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-section {
+  width: 100%; /* Full width */
+  margin: 0 0 60px 0; /* Space below hero */
+  padding: 120px 40px 80px 40px; /* Generous padding */
+  background: linear-gradient(135deg, #0d47a1 0%, #002171 100%); /* Deep blue gradient */
+  color: white;
+  position: relative;
+  overflow: hidden; /* Contain decorative elements */
+  z-index: 2; /* Ensure hero is above potential base background elements */
+  padding-top: 3950px;
+}
+
+/* Optional: Subtle overlay pattern */
+/* .hero-section::before { ... } */
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  gap: 60px; /* Increased gap */
+  max-width: 1200px; /* Align with mainsection max-width */
+  margin: 0 auto; /* Center content within the full-width hero */
+  position: relative;
+  z-index: 1;
+}
+
+.hero-text {
+  flex: 1;
+  max-width: 600px;
+  animation: textFadeInUp 1s ease-out 0.2s forwards;
+  opacity: 0; /* Start hidden for animation */
+  /* Ensure animation fill mode keeps the final state */
+  animation-fill-mode: forwards;
+}
+
+@keyframes textFadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Specific H1 style ONLY inside the hero */
+.hero-text .mainheader {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 700;
+  text-align: left;
+  margin-bottom: 15px;
+  line-height: 1.2;
+  /* Enhanced gradient animation */
+  background: linear-gradient(
+    135deg,
+    #ff6b6b 0%,
+    #4ecdc4 25%,
+    #45b7d1 50%,
+    #96f2d7 75%,
+    #ffd93d 100%
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientFlow 8s ease infinite; /* Keep gradient animation */
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero-tagline {
+  font-size: clamp(1.3rem, 3vw, 1.75rem);
+  color: #ffc107; /* Vibrant gold/yellow */
+  margin-bottom: 25px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.hero-description {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.7;
+  opacity: 0.9;
+  max-width: 550px;
+}
+
+.hero-image {
+  width: 45%;
+  max-width: 550px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  animation: imageFadeInScale 1.2s ease-out 0.4s forwards;
+  opacity: 0; /* Start hidden for animation */
+  transform: scale(0.95); /* Start slightly smaller for animation */
+  /* Ensure animation fill mode keeps the final state */
+  animation-fill-mode: forwards;
+}
+
+@keyframes imageFadeInScale {
+  from { opacity: 0; transform: scale(0.95) translateX(20px); }
+  to { opacity: 1; transform: scale(1) translateX(0); }
+}
+
+.hero-image:hover {
+  transform: scale(1.03) translateY(-5px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* Style for the Link component used as a button */
+/* Also applies to optional .hero-cta-button if using <button> */
+.hero-cta-button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 35px;
+  background-color: #ffc107; /* Gold background */
+  color: #002f6c !important; /* Dark blue text - !important needed to override potential Link styles */
+  border: none;
+  border-radius: 50px; /* Pill shape */
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-decoration: none; /* Remove underline from Link */
+}
+
+.hero-cta-button:hover {
+  background-color: #ffca2c; /* Slightly lighter gold on hover */
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  color: #001a3f !important; /* Slightly darker blue on hover */
+}
+
+/* --- END OF REVISED HERO SECTION STYLES --- */
+
+
+/* --- Global Typography & Section Titles (Used outside Hero) --- */
+
+/* Global .mainheader style (APPLIES ONLY IF NOT inside .hero-text) */
+/* This style is overridden within the hero section */
+.mainheader {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  /* Animated gradient - applied by default */
+  animation: slideIn 1s ease-in-out, colorchange 8s ease infinite;
+  background: linear-gradient(-45deg, #12cc85, #0ce4c0, #08bfec, #0fc1d8);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Keyframes for the global .mainheader (if used) */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes colorchange {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Standard Section Title Style */
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  color: #004ba0; /* Primary blue */
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+  font-weight: 600; /* Make section titles slightly bolder */
+}
+
+/* Underline for section titles */
+.section-title:after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #ffd700; /* Gold accent */
+  margin: 15px auto 0; /* Adjusted margin */
+  border-radius: 2px; /* Soften edges */
+}
+
+/* Section headings */
+h3 {
+  color: #002f6c; /* Darker blue */
+  font-size: 1.8rem; /* Slightly larger */
+  margin-bottom: 15px; /* Adjusted spacing */
+  font-weight: 600;
+}
+
+h4 {
+  color: #004ba0; /* Primary blue */
+  font-size: 1.4rem; /* Slightly larger */
+  margin-bottom: 10px; /* Adjusted spacing */
+  font-weight: 600;
+}
+
+/* --- Value Proposition Section --- */
+.value-section {
+  padding: 80px 0; /* Vertical padding */
+  width: 100%; /* Takes full width of .mainsection */
+}
+
+.value-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Adjusted minmax */
+  gap: 30px;
+  max-width: 1200px; /* Ensure it doesn't exceed container */
+  margin: 0 auto; /* Center grid if container is wider */
+}
+
+.value-card {
+  background: white;
+  padding: 35px 30px; /* Increased padding */
+  border-radius: 15px;
+  box-shadow: 0 8px 24px rgba(0, 75, 160, 0.08); /* Softer shadow */
+  transition: all 0.3s ease;
+  border-top: 5px solid #ffd700; /* Gold top border */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.value-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 28px rgba(0, 75, 160, 0.12); /* Slightly stronger hover shadow */
+}
+
+.value-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: #004ba0; /* Primary blue */
+}
+
+.value-card h3 {
+  color: #002f6c; /* Dark blue heading */
+  font-size: 1.6rem; /* Adjusted size */
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+.value-card p {
+  max-width: 95%; /* Allow slightly wider text */
+  margin: 0 auto;
+  font-size: 0.95rem; /* Standard text size */
+  color: #555; /* Slightly lighter text color */
+}
+
+/* --- Feature Section --- */
+
+/* Wrapper for potential background */
+.feature-section-wrapper {
+  background: #ffffff; /* White background for this section */
+  width: 100vw; /* Force full viewport width */
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  padding: 80px 0; /* Padding applied to the wrapper */
+  margin-top: 60px; /* Space above the section */
+  margin-bottom: 60px; /* Space below the section */
+}
+
+.feature-section {
+  max-width: 1200px; /* Content stays within main bounds */
+  margin: 0 auto; /* Center content */
+  padding: 0 20px; /* Side padding for content */
+}
+
+.feature-content {
+  display: flex;
+  align-items: flex-start; /* Align items to the top */
+  gap: 50px;
+}
+
+.feature-images {
+  width: 45%;
+  display: flex;
+  flex-direction: column;
+  gap: 25px; /* Space between stacked images */
+  position: sticky; /* Make images sticky */
+  top: 100px; /* Adjust top offset as needed */
+  align-self: flex-start; /* Important for sticky positioning */
+  /* Ensure it has height to contain images */
+  height: calc(100vh - 120px); /* Example height calculation, adjust as needed */
+  overflow-y: auto; /* Allow scrolling if images exceed height */
+}
+
+.feature-image-stacked {
+  width: 100%;
+  max-width: 550px;
+  border-radius: 15px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.feature-image-stacked:hover {
+  transform: scale(1.02);
+}
+
+.feature-text {
+  flex: 1; /* Take remaining space */
+}
+
+/* Special title style for Feature Section */
+.feature-section .title-container {
+  margin-bottom: 50px; /* Space below title block */
+}
+
+.feature-section .section-title {
+  font-size: clamp(2.2rem, 4.5vw, 3rem);
+  /* Gradient text for feature title */
+  background: linear-gradient(135deg, #0066cc, #004ba0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 1px 1px 5px rgba(0, 102, 204, 0.15);
+  margin: 0 auto; /* Centered within its container */
+  letter-spacing: -0.5px;
+  padding: 0 10px; /* Padding around text */
+  text-align: center; /* Ensure centered */
+}
+
+/* Special underline for feature title */
+.feature-section .section-title:after {
+  width: 120px;
+  height: 5px;
+  background: linear-gradient(90deg, #ffd700, #ffaa00); /* Gold gradient */
+  margin: 20px auto 0; /* Adjusted spacing */
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3); /* Subtle glow */
+  border-radius: 3px;
+}
+
+
+.feature-list {
+  display: grid;
+  gap: 30px; /* Space between feature items */
+}
+
+.feature-item {
+  background: #f8faff; /* Light background for items */
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Softer shadow */
+  border-left: 5px solid #004ba0; /* Blue accent border */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-5px) scale(1.01); /* Subtle lift and scale */
+  box-shadow: 0 8px 24px rgba(0, 75, 160, 0.1); /* Enhanced hover shadow */
+}
+
+.feature-item h4 {
+  margin-bottom: 8px; /* Reduced space */
+}
+
+.feature-item p {
+   font-size: 0.95rem;
+   color: #555;
+   line-height: 1.6;
+}
+
+/* --- Guide Section --- */
+.guide-container {
+  padding: 60px 0; /* Vertical padding */
+  width: 100%;
+}
+
+.quickstart {
+  font-size: clamp(1.8rem, 4vw, 2.2rem);
+  color: #002f6c; /* Dark blue */
+  text-align: center;
+  margin-bottom: 20px; /* Reduced space */
+  font-weight: 600;
+}
+
+.guide-container .intro {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 40px; /* Center and add bottom margin */
+  font-size: 1.1rem;
+  color: #444;
+}
+
+.guide-section { /* Base style if non-enhanced is used */
+  margin: 30px 0;
+  padding: 25px;
+  background-color: #ffffff;
+  border: 1px solid #cce7ff; /* Light blue border */
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Softer shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.guide-section.enhanced {
+  padding: 35px 30px; /* Increased padding */
+  border: none; /* Remove border */
+  /* Subtle gradient background */
+  background: linear-gradient(135deg, #eef4ff 0%, #ffffff 100%);
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0, 75, 160, 0.08); /* Default shadow */
+  margin: 30px auto;
+  max-width: 850px; /* Slightly wider */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-left: 6px solid; /* Add left border for accent */
+  border-image: linear-gradient(to bottom, #0056b3, #0d47a1) 1; /* Gradient border */
+}
+
+.guide-section.enhanced:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 75, 160, 0.12); /* Enhanced hover shadow */
+}
+
+.guide-section.enhanced h3 {
+  color: #003f8f; /* Slightly darker blue heading */
+  font-size: 1.7rem; /* Adjust size */
+  display: flex; /* Align icon and text */
+  align-items: center;
+  gap: 10px; /* Space between icon and text */
+}
+
+.guide-section ul {
+  margin: 20px 0 0;
+  padding-left: 25px; /* Indent list */
+  list-style: none; /* Remove default bullets */
+}
+
+.guide-section ul li {
+  font-size: 1.05rem; /* Slightly larger list items */
+  color: #333;
+  margin-bottom: 12px;
+  line-height: 1.6;
+  position: relative;
+  padding-left: 20px; /* Space for custom bullet */
+}
+
+/* Custom bullet points for guide lists */
+.guide-section ul li::before {
+  content: '✓'; /* Checkmark icon */
+  color: #0056b3; /* Blue color for checkmark */
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+  top: 1px; /* Adjust vertical alignment */
+}
+
+.guide-section:hover { /* Hover for base guide section */
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Adjusted hover shadow */
+}
+
+
+/* --- CTA Section (Example, if you add it) --- */
+.cta-section-wrapper {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  padding: 80px 0;
+  background: linear-gradient(135deg, #0d47a1, #002171); /* Match hero gradient */
+  color: white;
+  margin-top: 60px; /* Space above */
+}
+
+.cta-section {
+  max-width: 1200px; /* Content stays within main bounds */
+  margin: 0 auto; /* Center content */
+  padding: 0 20px; /* Side padding for content */
+  text-align: center;
+}
+
+.cta-title {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.cta-text {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  max-width: 700px;
+  margin: 0 auto 40px;
+  opacity: 0.9;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.cta-button {
+  padding: 16px 45px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 200px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  text-decoration: none; /* Ensure buttons don't get underlined */
+  color: inherit; /* Ensure text color is controllable */
+}
+
+.cta-button.primary {
+  background: #ffd700; /* Gold */
+  color: #002f6c; /* Dark blue text */
+}
+.cta-button.primary:hover {
+  color: #001a3f; /* Slightly darker blue on hover */
+}
+
+
+.cta-button.secondary {
+  background: transparent;
+  border: 2px solid #ffd700; /* Gold border */
+  color: #ffd700; /* Gold text */
+}
+.cta-button.secondary:hover {
+  background: rgba(255, 215, 0, 0.1); /* Slight gold background on hover */
+  color: #fff; /* White text on hover */
+}
+
+
+.cta-button:hover {
+  transform: scale(1.05) translateY(-2px); /* Hover effect */
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.cta-note {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.cta-note a {
+  color: #ffd700; /* Gold link */
+  text-decoration: underline;
+  font-weight: bold;
+  transition: color 0.2s ease;
+}
+.cta-note a:hover {
+    color: #fff; /* White on hover */
+}
+
+
+/* --- Responsive Design --- */
+
+/* Larger Tablets / Small Laptops */
+@media (max-width: 992px) {
+  /* Hero Adjustments */
+  .hero-section {
+    padding: 100px 30px 60px 30px; /* Adjust padding */
+    margin-bottom: 40px; /* Reduce space below */
+  }
+  .hero-content {
+    flex-direction: column; /* Stack text and image */
+    text-align: center; /* Center text when stacked */
+    gap: 40px;
+  }
+  .hero-text {
+    max-width: 100%; /* Allow text to use more width */
+    order: 2; /* Text below image */
+    animation: none; /* Optional: Disable animation */
+    opacity: 1;
+  }
+  .hero-text .mainheader {
+    text-align: center; /* Center header text */
+    font-size: clamp(2.8rem, 8vw, 3.8rem);
+  }
+  .hero-tagline {
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+  }
+  .hero-description {
+     max-width: 600px;
+     margin-left: auto;
+     margin-right: auto;
+     font-size: clamp(1rem, 2.5vw, 1.1rem);
+  }
+  .hero-image {
+    width: 80%;
+    max-width: 450px;
+    order: 1; /* Image above text */
+    margin: 0 auto; /* Center image */
+    animation: none; /* Optional: Disable animation */
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Feature Section Adjustments */
+   .feature-section-wrapper { padding: 60px 0; margin: 40px 0;}
+   .feature-content { flex-direction: column; }
+   .feature-images {
+      width: 80%;
+      max-width: 450px;
+      margin: 0 auto 40px;
+      position: static; /* Unstick */
+      height: auto; /* Reset height */
+      overflow: visible; /* Reset overflow */
+    }
+   .feature-text { width: 100%; }
+   .feature-section .section-title { margin-bottom: 40px; }
+
+  /* Value Cards */
+  .value-cards { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .mainsection { padding: 0 20px 40px; } /* Adjust overall padding */
+  .hero-section { padding: 80px 20px 50px 20px; }
+
+  /* General Titles */
+  .section-title { font-size: clamp(1.8rem, 5vw, 2.2rem); margin-bottom: 40px; }
+  .section-title:after { width: 60px; height: 3px; margin-top: 10px; }
+  h3 { font-size: 1.6rem; }
+  h4 { font-size: 1.3rem; }
+
+  /* Value Section */
+  .value-section { padding: 60px 0; }
+  .value-card { padding: 30px 20px; }
+
+  /* Feature Section */
+  .feature-section-wrapper { padding: 50px 0; margin: 30px 0;}
+  .feature-section .section-title { font-size: clamp(2rem, 5vw, 2.5rem); }
+  .feature-images { width: 90%; max-width: 400px; }
+  .feature-item { padding: 25px; }
+
+  /* Guide Section */
+  .guide-container { padding: 50px 0; }
+  .guide-section.enhanced { padding: 30px 25px; max-width: 95%; }
+  .guide-section.enhanced h3 { font-size: 1.5rem; }
+  .guide-section ul li { font-size: 1rem; }
+
+  /* CTA Section */
+  .cta-section-wrapper { padding: 60px 0; margin-top: 40px; }
+  .cta-buttons { flex-direction: column; align-items: center; }
+  .cta-button { width: 100%; max-width: 300px; }
+}
+
+/* Mobile Phones */
+@media (max-width: 576px) {
+  .hero-section { padding: 60px 15px 40px 15px; } /* Further reduce padding */
+  .hero-content { gap: 30px; }
+  .hero-text .mainheader { font-size: clamp(2.2rem, 10vw, 2.8rem); }
+  .hero-tagline { font-size: clamp(1.1rem, 5vw, 1.3rem); margin-bottom: 20px;}
+  .hero-description { font-size: 0.95rem; }
+  .hero-image { width: 90%; max-width: 320px; }
+
+  /* Value Cards */
+  .value-cards { grid-template-columns: 1fr; gap: 20px; /* Stack cards */ }
+  .value-card { padding: 25px 20px; }
+  .value-icon { font-size: 2.5rem; }
+  .value-card h3 { font-size: 1.4rem; }
+
+  /* Feature Section */
+  .feature-section-wrapper { padding: 40px 0; margin: 20px 0;}
+  .feature-section { padding: 0 15px; }
+  .feature-images { width: 100%; max-width: none; gap: 15px; }
+  .feature-item { padding: 20px; }
+  .feature-item h4 { font-size: 1.2rem; }
+  .feature-section .section-title:after { width: 80px; height: 4px; } /* Keep underline visible */
+
+  /* Guide Section */
+  .guide-container { padding: 40px 0; }
+  .quickstart { font-size: clamp(1.6rem, 6vw, 1.9rem); }
+  .guide-container .intro { font-size: 1rem; }
+  .guide-section.enhanced { padding: 25px 20px; margin: 20px auto; border-left-width: 5px; }
+  .guide-section.enhanced h3 { font-size: 1.4rem; }
+  .guide-section ul { padding-left: 15px; }
+  .guide-section ul li { font-size: 0.95rem; padding-left: 18px; }
+  .guide-section ul li::before { top: 0; } /* Adjust checkmark */
+
+  /* CTA Section */
+  .cta-title { font-size: clamp(1.8rem, 6vw, 2.1rem); }
+  .cta-text { font-size: clamp(1rem, 3vw, 1.1rem); }
+  .cta-button { padding: 14px 30px; font-size: 1rem; min-width: 180px; }
+}

@@ -1,0 +1,132 @@
+.calendar-container {
+  max-width: 1000px;
+  margin: 150px auto 1px; /* Adjusted top margin to prevent overlap with navbar */
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #f0f4f8;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow-y: auto; /* Allow scrolling if content overflows */
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.calendar-header button {
+  background-color: #0056d6;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.calendar-header button:hover {
+  background-color: #003ea6;
+}
+
+.calendar-header h1 {
+  font-size: 24px;
+  color: #333;
+}
+
+.view-selector {
+  margin: 15px 0;
+  text-align: center;
+}
+
+.view-selector button {
+  margin: 0 5px;
+  padding: 8px 16px;
+  background-color: #0056d6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.view-selector button.active {
+  background-color: #003ea6;
+  font-weight: bold;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-day-name,
+.calendar-day {
+  text-align: center;
+  padding: 15px;
+  background-color: #ffffff;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  height: 60px; /* Fixed height */
+  width: 120px; /* Fixed width */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.current-day {
+  background-color: #0056d6;
+  color: white;
+  border: 2px solid #003ea6;
+}
+
+.week-view {
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.day-view {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.calendar-day.event-day {
+  background-color: #ffe6e6;
+  cursor: pointer;
+}
+
+.calendar-day.event-day:hover {
+  background-color: #ffcccc;
+}
+
+.events-table-container {
+  margin-top: 20px;
+  max-height: 400px; /* Limit height and enable scrolling */
+  overflow-y: auto;
+}
+
+.events-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.events-table th,
+.events-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.events-table th {
+  background-color: #0056d6;
+  color: white;
+}
+
+.events-table tr:hover {
+  background-color: #f5f5f5;
+}
+
+.events-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}

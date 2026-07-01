@@ -1,0 +1,193 @@
+/* Profile Container */
+.profileContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Center vertically and horizontally */
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0f4ff, #e0e0e0);
+  padding: 40px 20px; /* Increased padding to ensure the top isn't cut off */
+  margin-top: 300px; /* Added margin to prevent overlap with navbar */
+}
+
+/* Profile Card */
+.profileCard {
+  text-align: center;
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  width: 100%;
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Profile Image */
+.profileImage {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+  border: 4px solid #007BFF;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profileImage:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Profile Username */
+.profileUsername {
+  font-size: 32px;
+  color: #333;
+  margin: 10px 0;
+  font-weight: bold;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Profile Secondary Name */
+.profileSecondaryName {
+  font-size: 20px;
+  color: #666;
+  margin-bottom: 30px; /* Increased spacing */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Profile Sections */
+.profileSection {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.profileSection h3 {
+  font-size: 24px;
+  color: #004ba0;
+  margin-bottom: 10px;
+  font-weight: bold;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.profileSection p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 20px; /* Increased spacing */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Combined Forms */
+.profileForms {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  animation: slideIn 1s ease-in-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Form Container */
+.formContainer {
+  margin-bottom: 20px;
+  padding: 20px;
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.profileForms label {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 10px;
+  display: block;
+  font-weight: bold;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.profileForms input {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  transition: border-color 0.3s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.profileForms input:focus {
+  border-color: #007BFF;
+  outline: none;
+}
+
+.profileForms button {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #007BFF;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.profileForms button:hover {
+  background-color: #0056b3;
+}
+
+.profileForms .message {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #28a745;
+  font-weight: bold;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .profileCard {
+    padding: 20px;
+  }
+
+  .profileUsername {
+    font-size: 28px;
+  }
+
+  .profileSecondaryName {
+    font-size: 18px;
+  }
+
+  .profileSection h3 {
+    font-size: 20px;
+  }
+
+  .profileSection p {
+    font-size: 14px;
+  }
+}
